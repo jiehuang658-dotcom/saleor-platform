@@ -11,7 +11,7 @@ spec:
   template:
     metadata:
       annotations:
-        gitops-demo: "v2"
+        gitops-demo: "v1"
       labels:
         app: saleor-dashboard
     spec:
