@@ -3,3 +3,6 @@ dashboard:
 
 config:
   publicUrl: "http://localhost:8002/"
+
+rbac:
+  opsReaderEnabled: true
