@@ -13,6 +13,7 @@ spec:
       labels:
         app: saleor-api
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: saleor-api
           image: {{ .Values.api.image | quote }}

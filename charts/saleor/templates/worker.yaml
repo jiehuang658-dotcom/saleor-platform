@@ -13,6 +13,7 @@ spec:
       labels:
         app: saleor-worker
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: worker
           image: {{ .Values.api.image | quote }}
