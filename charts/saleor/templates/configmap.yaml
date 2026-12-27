@@ -17,3 +17,6 @@ data:
   OTEL_EXPORTER_OTLP_ENDPOINT: "http://jaeger:4317"
   DASHBOARD_URL: {{ .Values.config.dashboardUrl | quote }}
   ALLOWED_HOSTS: {{ .Values.config.allowedHosts | quote }}
+  {{- with .Values.config.publicUrl }}
+  PUBLIC_URL: {{ . | quote }}
+  {{- end }}

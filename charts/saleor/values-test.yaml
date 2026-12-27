@@ -1,2 +1,5 @@
 dashboard:
   replicaCount: 2
+
+config:
+  publicUrl: "http://localhost:8002/"
