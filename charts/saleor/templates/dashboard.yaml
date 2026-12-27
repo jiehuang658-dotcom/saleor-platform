@@ -15,6 +15,7 @@ spec:
       labels:
         app: saleor-dashboard
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: dashboard
           image: {{ .Values.dashboard.image | quote }}
