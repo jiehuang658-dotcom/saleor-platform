@@ -11,7 +11,11 @@ module "vpc" {
   private_subnets  = ["10.0.10.0/24", "10.0.11.0/24"]
   database_subnets = ["10.0.20.0/24", "10.0.21.0/24"]
 
-  enable_nat_gateway = false
+  enable_nat_gateway = true
+  single_nat_gateway = true
+
+  create_database_subnet_route_table = true
+  create_database_nat_gateway_route  = false
 
   enable_dns_support   = true
   enable_dns_hostnames = true
