@@ -29,3 +29,15 @@ output "eks_cluster_version" {
 output "saleor_media_role_arn" {
   value = aws_iam_role.saleor_media.arn
 }
+
+output "rds_endpoint" {
+  value = module.rds.db_instance_endpoint
+}
+
+output "rds_database_name" {
+  value = module.rds.db_instance_name
+}
+
+output "rds_master_user_secret_arn" {
+  value = module.rds.db_instance_master_user_secret_arn
+}
