@@ -41,3 +41,11 @@ output "rds_database_name" {
 output "rds_master_user_secret_arn" {
   value = module.rds.db_instance_master_user_secret_arn
 }
+
+output "cache_endpoint" {
+  value = module.cache.replication_group_primary_endpoint_address
+}
+
+output "cache_port" {
+  value = module.cache.replication_group_port
+}
