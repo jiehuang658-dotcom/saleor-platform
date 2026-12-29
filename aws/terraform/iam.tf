@@ -3,3 +3,43 @@ resource "aws_iam_policy" "saleor_media" {
   description = "Saleor S3 media access"
   policy      = file("${path.module}/../iam/saleor-media-policy.json")
 }
+
+resource "aws_iam_role" "saleor_media" {
+  name = "saleor-media-role"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect = "Allow"
+      Principal = {
+        Service = "pods.eks.amazonaws.com"
+      }
+      Action = [
+        "sts:AssumeRole",
+        "sts:TagSession"
+      ]
+      Condition = {
+        StringEquals = {
+          "aws:RequestTag/kubernetes-namespace"       = "saleor-test"
+          "aws:RequestTag/kubernetes-service-account" = "saleor-media"
+        }
+      }
+    }]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "saleor_media" {
+  role       = aws_iam_role.saleor_media.name
+  policy_arn = aws_iam_policy.saleor_media.arn
+}
+
+resource "aws_eks_pod_identity_association" "saleor_media" {
+  cluster_name    = module.eks.cluster_name
+  namespace       = "saleor-test"
+  service_account = "saleor-media"
+  role_arn        = aws_iam_role.saleor_media.arn
+
+  depends_on = [
+    aws_iam_role_policy_attachment.saleor_media
+  ]
+}
