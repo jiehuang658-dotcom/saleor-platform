@@ -49,3 +49,15 @@ output "cache_endpoint" {
 output "cache_port" {
   value = module.cache.replication_group_port
 }
+
+output "s3_bucket_name" {
+  value = module.media.s3_bucket_id
+}
+
+output "s3_bucket_arn" {
+  value = module.media.s3_bucket_arn
+}
+
+output "s3_bucket_region" {
+  value = module.media.s3_bucket_region
+}
