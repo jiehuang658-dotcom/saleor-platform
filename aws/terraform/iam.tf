@@ -1,7 +1,27 @@
 resource "aws_iam_policy" "saleor_media" {
   name        = "saleor-media-policy"
   description = "Saleor S3 media access"
-  policy      = file("${path.module}/../iam/saleor-media-policy.json")
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "s3:ListBucket"
+        ]
+        Resource = module.media.s3_bucket_arn
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "s3:GetObject",
+          "s3:PutObject",
+          "s3:DeleteObject"
+        ]
+        Resource = "${module.media.s3_bucket_arn}/*"
+      }
+    ]
+  })
 }
 
 resource "aws_iam_role" "saleor_media" {
